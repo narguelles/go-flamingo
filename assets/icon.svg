@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <rect width="1024" height="1024" fill="#e03a5a"/>
+  <g transform="translate(24 0)">
+    <g fill="none" stroke="#ffffff" stroke-linecap="round" stroke-linejoin="round">
+      <!-- standing leg and foot -->
+      <path d="M500 640 L500 890 L570 890" stroke-width="24"/>
+      <!-- tucked leg -->
+      <path d="M440 640 L388 756 L488 776" stroke-width="24"/>
+      <!-- neck -->
+      <path d="M604 506 C740 446 726 318 632 300 C548 284 524 194 606 166" stroke-width="46"/>
+    </g>
+    <!-- body -->
+    <ellipse cx="452" cy="540" rx="198" ry="118" transform="rotate(-14 452 540)" fill="#ffffff"/>
+    <!-- tail -->
+    <path d="M290 516 L192 596 L304 612 Z" fill="#ffffff"/>
+    <!-- head -->
+    <circle cx="614" cy="166" r="50" fill="#ffffff"/>
+    <!-- beak: bends down at the tip -->
+    <path d="M646 130 L728 150 Q772 164 760 214 L742 268 L712 222 Q704 204 684 204 L646 204 Z" fill="#ffffff"/>
+    <path d="M762 206 L742 268 L716 228 Q740 232 762 206 Z" fill="#2d1b4e"/>
+    <!-- eye -->
+    <circle cx="624" cy="156" r="9" fill="#2d1b4e"/>
+  </g>
+</svg>
