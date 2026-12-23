@@ -234,11 +234,11 @@ Runs the project's real test, lint and typecheck commands for what changed.
 
 Audits a scope and reports ranked findings. With `--fix`, it fixes them in isolation.
 ```
-/go:audit <scope: paths, module or flow> [--focus quality|security|performance|architecture|logic] [--depth quick|deep] [--fix]
+/go:audit <scope: paths, module or flow> [--focus quality|security|leaks|performance|architecture|logic | consistency|slop|design] [--depth quick|deep] [--fix]
 ```
 | Option | Meaning | Default |
 | --- | --- | --- |
-| `--focus` | Which kind of issue to look for | All five |
+| `--focus` | Which kind of issue to look for. `leaks` is data reaching the wrong reader. `consistency`, `slop` and `design` (both) audit UI code and are opt-in | The six code focuses |
 | `--depth` | `quick`, or `deep` (splits the scope across read-only agents) | `quick` |
 | `--fix` | Fix the findings on a new branch in a separate worktree | Off |
 
@@ -249,12 +249,14 @@ Audits a scope and reports ranked findings. With `--fix`, it fixes them in isola
 4. With `--fix`: creates a worktree, audits at `deep`, and shows you the findings. Your approval turns them into the agreed list.
 5. Fixes the list once, runs `/go:test`, then has read-only `reviewer` agents (one per changed root, given only the fix diff and the agreed list) check only those items; a short list of small fixes it re-checks itself. At most three rounds.
 
-- **What you get:** one line per finding (`severity file:line — issue — fix`), the areas that were checked and sound, and what was not covered. With `--fix`: a report per round with the `/go:test` evidence line, a list of newly noticed issues left alone, and the worktree path(s) and branch to pass to `/go:ship`.
+- **What you get:** one line per finding (`severity file:line — issue — fix`), the areas that were checked and sound, and what was not covered. A `consistency` audit adds a table of which components do each job, and a list of close splits for you to decide. With `--fix`: a report per round with the `/go:test` evidence line, a list of newly noticed issues left alone, and the worktree path(s) and branch to pass to `/go:ship`.
 - **It will not** edit, build or apply anything without `--fix`. It never commits or pushes. It does not report a finding without a concrete failure scenario, and `--fix` leaves your own checkout untouched.
 
 **Examples**
 ```
 /go:audit src/billing --focus security
+/go:audit the payroll module --focus leaks
+/go:audit the settings screens --focus design
 /go:audit the checkout flow --fix
 ```
 

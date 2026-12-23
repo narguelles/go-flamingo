@@ -1,6 +1,6 @@
 # Skills
 
-Go Flamingo ships eight skills. This page says what each one carries, when it loads, and the
+Go Flamingo ships ten skills. This page says what each one carries, when it loads, and the
 mistake it is there to stop.
 
 ## What a skill is
@@ -9,12 +9,12 @@ A skill is a set of written instructions that Claude loads on demand. Each skill
 description of the situations it applies to. When your request or the current step matches that
 description, the skill's text is loaded. There is nothing for you to invoke.
 
-These eight exist because they hold rules a capable model does not apply by default. Claude
+These ten exist because they hold rules a capable model does not apply by default. Claude
 already knows how to write code and run a test. It does not reliably know that an exit code of 0
 can hide a failed build, or that a second full review after fixing never ends. Each skill is a
 short list of such rules, stated once and referred to by name from the commands and agents.
 
-## The eight skills
+## The ten skills
 
 | Skill | Carries | Loads when | Relied on by |
 | --- | --- | --- | --- |
@@ -22,9 +22,11 @@ short list of such rules, stated once and referred to by name from the commands 
 | `delegation` | How to brief and supervise sub-agents | Before starting any agent, splitting work, or relying on an agent's report | `/go:feature`, `/go:audit`, `/go:troubleshoot`, `/go:explain`, `/go:review-pr`, `/go:research`, `/go:document`, `/go:dead-code`, `/go:reimagine`, `/go:ux-audit` |
 | `convergence` | The agreed-list review method and when to stop | Acting on review or audit findings; about to re-review after fixing | `/go:feature`, `/go:audit --fix`, `/go:reimagine`; `reviewer` |
 | `hunt-checklists` | Implicit states, logic errors and security holes to look for | Auditing or reviewing code; a change touches statuses, money, dates, jobs, webhooks or permissions | `/go:audit`, `/go:review-pr`; `security` |
+| `data-leaks` | Where data reaches the wrong reader: rows, fields, caches, recipients, links | Auditing endpoints, exports or notifications; a change touches roles, row-level access, caching or recipients | `/go:audit` |
 | `safe-git` | Rules for staging, committing, pushing and opening pull requests | Before any git command that writes; when the working tree holds files that may not be yours | `/go:ship`, `/go:feature`, `/go:audit --fix` |
 | `contracts` | Keeping two sides of an API in step | A change spans a provider and its consumer; wiring a client; tempted to mock an endpoint | `/go:feature`, `/go:plan`, `/go:troubleshoot`, `/go:document` |
-| `ui-consistency` | Auditing an existing design system; the tells of generic AI-looking UI | Before building or restyling a screen; reviewing UI for generic design | `/go:reimagine`; `designer` |
+| `ui-consistency` | Auditing an existing design system; the census of one job done two ways | Before building or restyling a screen; asked to make UI consistent or uniform | `/go:reimagine`, `/go:audit --focus consistency`; `designer` |
+| `ui-slop` | What makes UI and copy generic: four tests and six families of tells | Reviewing UI for "slop" or AI-looking design; before shipping new UI | `/go:audit --focus slop`; via `ui-consistency` |
 | `browser` | Rules for driving a real browser safely | Browser tools are about to click, type or submit in a web app; choosing which environment to act on | `/go:chrome-agent`, `/go:ux-audit` |
 
 A sub-agent is a separate Claude session started for one job. See [agents.md](agents.md).
@@ -206,17 +208,65 @@ product does not use, or it repeats by hand a component that already exists.
 - Inventory the target first: every field, every action, every state. A restyle is not a
   replacement. A dropped action is a regression.
 - A cross-cutting change ends with a search for the old pattern and a count of what remains.
-- Test each decorative element by removal. If deleting it loses no information and no action, it
-  is a finding.
-- Known tells include decorative gradients, pastel tinted surfaces, an accent stripe down a card
-  edge, an icon in a tinted tile on every card, filler card grids, numbers nobody can act on,
-  hard-coded colours, and hand-rolled copies of shared components.
-- Copy has tells too: buzzwords, cheerleading, UI that narrates itself, generic empty and error
-  states, vague button labels, and placeholder content shipped as real.
+- Inconsistency is the same job done two ways. Name the job, count every way the product does
+  it, and report the ways that are not the standard.
+- The standard is, in order: your written design rules, your documented patterns, then majority
+  usage among sibling screens. With no rule and a minority of 30% or more, it is not a finding.
+  It goes on a list for the owner to decide.
+- Five layers drift: components, variants, local overrides, screen patterns and vocabulary.
+- The count is always product-wide. Findings are reported only inside the audited scope.
 
-**The mistake it stops.** A settings page is asked to look "more polished". The result has
-gradient cards and a row of statistics nobody can act on. The page's "Export" action is gone,
-because nobody listed the existing actions before restyling.
+**The mistake it stops.** A settings page is asked to look "more polished". Its "Export" action
+is gone afterwards, because nobody listed the existing actions before restyling. Its choices use
+plain radio buttons, while forty other screens use the product's card-style picker.
+
+## ui-slop
+
+**The problem.** A screen can use every shared component correctly and still look machine-made.
+It is built from defaults: decoration, structure and copy that no decision about your product
+produced.
+
+**Key rules**
+
+- Slop is a default nobody chose. A candidate fails at least one of four tests: removal (delete
+  it and nothing is lost), swap (it could ship unchanged on any product), reason (no data, task
+  or decision is behind it), and stress (it breaks on real content).
+- Six families: decoration without meaning, structure without content, words without
+  information, fake substance, ceremony and redundancy, and happy path only.
+- Ceremony is machinery the task does not need: a tab bar with one tab, a wizard around a short
+  form, a confirm dialog on a reversible action.
+- Happy path only is slop by omission: no designed loading, empty or error state, no small-screen
+  layout, long values unhandled.
+- A treatment that encodes state, or that your project has documented as an exception, is not a
+  finding.
+
+**The mistake it stops.** A new dashboard ships with gradient cards, three identical feature
+tiles and a row of statistics nobody can act on. With real data, a long customer name overflows
+its card, and an empty account shows a blank page.
+
+## data-leaks
+
+**The problem.** The caller is signed in and allowed in, and the code is correct. They still
+receive more than their role entitles them to. Permission checks pass, so a security review of
+the entry points finds nothing.
+
+**Key rules**
+
+- For every endpoint, export and notification, write who the reader is, which rows they get and
+  which fields. Answer each checklist item with a `file:line` or "checked, none".
+- Compare every reader of the same record type: the list may be scoped while the export, the
+  count or the search is not.
+- Hidden in the UI is not withheld. A field the client hides but the response still carries is a
+  finding.
+- Cache keys need the tenant, the user and the access level.
+- A notification's recipients must be no wider than the people who may open the record. Check
+  the message body, attachments and links the same way.
+- Prove a leak by signing in as the narrowest role that should not see the data.
+
+**The mistake it stops.** A team lead may see only their own team. The team list is filtered
+correctly. The "Export" button on the same page calls a different query and downloads every
+employee's salary. A pay-change email goes to everyone in the company with a role, not only to
+the people allowed to see pay.
 
 ## browser
 

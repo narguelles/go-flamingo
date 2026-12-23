@@ -1,13 +1,13 @@
 ---
 name: ui-consistency
-description: Auditing an existing design system before designing, and spotting generic AI-looking UI and copy. Use before building, restyling or redesigning any screen or component; when asked to make a page "nicer", "more polished", "modern" or "consistent"; when reviewing UI for "slop", "AI-looking" or "generic" design; and when mirroring one screen's design onto another.
+description: Auditing an existing design system before designing, and finding where one product does the same job two ways. Use before building, restyling or redesigning any screen or component; when asked to make UI "nicer", "more polished", "consistent" or "uniform"; when auditing which shared components screens use; and when mirroring one screen's design onto another.
 ---
 
 # UI consistency
 
 New UI should be indistinguishable from the best existing screen in the product. Read
 before designing; the project's documented design decisions and approved exceptions always
-win over this skill.
+win over this skill. For decoration and copy that could sit on any product, load `ui-slop`.
 
 ## Audit before designing
 
@@ -26,35 +26,28 @@ win over this skill.
    is a regression, not a simplification.
 6. A cross-cutting change ends with a search for the old pattern and a straggler count.
 
-## Tells of generic AI-looking UI
+## Inconsistency: the same job done two ways
 
-The test for every candidate is removal: if deleting it loses no information and no action,
-it is a finding. A treatment that encodes state through a shared component is not.
+Name the job, count every way the product does it, report the ways that are not the standard.
+**The standard**, in order: the project's written design rules; its documented patterns;
+majority usage among sibling screens of the same kind. A written rule wins even when most
+screens break it — those screens are the backlog. With no rule and a minority of 30% or
+more it is not a finding: put both counts on an **owner must pick** list.
 
-| Tell | Usual fix |
-| --- | --- |
-| Decorative gradients — backgrounds, gradient text, glows, glass blur | Flat surface; a hairline border and at most a small shadow |
-| Pastel tinted surfaces on cards, callouts and sections | Neutral surface + hairline; colour only where it encodes state |
-| Coloured accent stripe down one edge of a card or callout | No stripe; the shared notice component or a neutral divider |
-| An icon in a tinted tile on every card, heading and row | Remove; keep icons where they aid scanning or stand alone as a control |
-| Emoji or sparkle / magic glyphs as UI | The project's icon set, or nothing |
-| Card-grid filler — three identical icon + title + one-liner tiles; cards inside cards; a card around one line | Delete, or replace with the real data or action |
-| Vanity stats — a number row nobody can act on, invented trends | Remove, or show a figure the user acts on |
-| A marketing hero (pill badge, huge centred headline) on a working screen | A plain page header |
-| Over-rounded everything, pills everywhere | The radius the shared components already set |
-| Decorative motion — hover scale, bounce, pulse | Motion only for a state change |
-| Default purple / indigo, hard-coded colours and pixel values | Theme tokens and the spacing scale |
-| Badge inflation — pills on things with no status, many accent colours per row | Badges for real statuses only |
-| Hand-rolled duplicate of a shared component | Use the shared component; do not override its size or weight locally |
+| Layer | What drifts | How to find it |
+| --- | --- | --- |
+| Component | One job (tabs, single choice, row menu, form field, confirmation, empty state, error, table, date, status, loading) served by several components, raw elements or hand-rolled lookalikes | Count importing files per component, product-wide, excluding demos and the components themselves |
+| Variant | One component, different props for one role: "Cancel" in three button variants, one status in two colours | Count literal button label × variant pairs; compare status → colour maps |
+| Override | Local size, weight, padding, radius or shadow overrides on shared components; hard-coded colours and pixel values | Search the audited files |
+| Pattern | A screen laying out header, toolbar, cards, states or small screens unlike 2–3 siblings of its kind, or unlike its mirror | Read; differing from all siblings is the finding |
+| Vocabulary | Several verbs for one action ("Delete" / "Remove", "Add" / "Create" / "New"); mixed capitalisation; mixed date or money formats | The same label count |
 
-## Tells in copy
+The census is always product-wide — a standard needs the whole population — and findings are
+reported only inside the audited scope. Some pairs are legitimate by context (a dialog vs a
+side panel, a status badge vs a filter chip, a skeleton vs a spinner inside a button): read
+the hit before reporting it. Drop demos, emails and surfaces with their own visual language.
 
-- **Buzzwords** (seamless, powerful, effortless, unlock, streamline) → say what it does.
-- **Cheerleading** and exclamation marks ("You're all set!") → a plain statement.
-- **UI narrating itself** ("This page lets you…", "Manage your X in one place") → delete,
-  or state the one fact the user lacks.
-- **Generic empty and error states** ("No data found", "Something went wrong") → name the
-  object and give one next step.
-- **Vague calls to action** ("Get started", "Learn more", "Submit") → verb + object.
-- **Placeholder or invented content** shipped as real (sample people, fake metrics, "coming
-  soon") → real data or remove.
+Report a census row for each job with more than one way — job · ways (files) · standard ·
+stragglers in scope — then one line per finding, then **Owner must pick**. Rate High for a
+broken written rule, Medium for the minority way or a screen out of step with all its
+siblings, Low for a single override.

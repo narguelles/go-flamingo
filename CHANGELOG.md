@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.2.0
+
+- **`/go:audit`:** new `leaks` focus (in the default run) for data reaching the wrong reader, and
+  opt-in `consistency`, `slop` and `design` focuses for UI code.
+- **New skill `data-leaks`:** row- and field-level over-return, caches, notification recipients
+  and content, links and files, side channels.
+- **New skill `ui-slop`:** a definition of generic AI-looking UI — four tests and six families,
+  adding ceremony and missing states to the earlier tells.
+- **`ui-consistency`:** now carries the census of one job done two ways (component, variant,
+  override, pattern and vocabulary drift); the slop tells moved to `ui-slop`.
+- **Skills (10).**
+
 ## 0.1.0
 
 First release.

@@ -91,9 +91,11 @@ Skills (`skills/<name>/SKILL.md`, loaded on demand by description):
 | `delegation` | How to brief sub-agents: scope, disjoint files, bans, verifying their work on disk |
 | `convergence` | The agreed-list review method and its stop conditions |
 | `hunt-checklists` | Implicit states, logic errors and security holes to look for |
+| `data-leaks` | Data reaching the wrong reader: rows, fields, caches, recipients, links, side channels |
 | `safe-git` | Staging from status, protected branches, never force over others' work, one gate |
 | `contracts` | Keeping two sides of an API in step: generated spec, envelope, enums, status codes |
-| `ui-consistency` | Auditing an existing design system and the tells of generic AI-looking UI |
+| `ui-consistency` | Auditing an existing design system; the census of one job done two ways |
+| `ui-slop` | What makes UI and copy generic: four tests, six families of tells |
 | `browser` | Driving a real browser: opt-in, environment, hand-offs, stop conditions, report |
 
 ## Writing style
