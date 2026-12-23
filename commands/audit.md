@@ -24,7 +24,7 @@ are opt-in and cover UI code only.
      request waterfalls, work done in memory that the data store should do.
    - `architecture` — layer and module boundaries, dependency direction, misplaced logic.
    - `consistency` — the `ui-consistency` skill's product-wide census; `slop` — the `ui-slop`
-     skill. The report gains a census table and an **Owner must pick** list.
+     and `ui-baseline` skills. Consistency adds a census table and an **Owner must pick** list.
 3. **Run.** Quick and one area: do it yourself — search, then read the hits. Deep, or several
    areas: split into 2–5 **disjoint** areas and launch one read-only agent per area in a single
    turn (`security` for a security-only area, `architect` for architecture, otherwise

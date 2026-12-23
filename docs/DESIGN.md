@@ -96,6 +96,7 @@ Skills (`skills/<name>/SKILL.md`, loaded on demand by description):
 | `contracts` | Keeping two sides of an API in step: generated spec, envelope, enums, status codes |
 | `ui-consistency` | Auditing an existing design system; the census of one job done two ways |
 | `ui-slop` | What makes UI and copy generic: four tests, six families of tells |
+| `ui-baseline` | Checkable interface rules drawn from Apple's Human Interface Guidelines; project rules win |
 | `browser` | Driving a real browser: opt-in, environment, hand-offs, stop conditions, report |
 
 ## Writing style

@@ -3,7 +3,7 @@
 **Stand steady. Ship clean.**
 
 Go Flamingo is a compact plugin for [Claude Code](https://claude.com/claude-code): sixteen
-commands, nine agents and ten skills for everyday software work on any stack. Plan, build, test,
+commands, nine agents and eleven skills for everyday software work on any stack. Plan, build, test,
 audit, debug, review and ship — with evidence, not claims.
 
 Like its namesake, it balances on very little. Every command fits on one screen, nothing restates
@@ -115,6 +115,7 @@ Skills load on their own when the situation matches — there is nothing to invo
 | `contracts` | Keeping an API and its client in step |
 | `ui-consistency` | Auditing a design system and finding the same job done two ways |
 | `ui-slop` | Spotting generic AI-looking UI and copy |
+| `ui-baseline` | Checkable interface rules drawn from Apple's Human Interface Guidelines |
 | `browser` | Driving a real browser safely: environments, hand-offs, when to stop |
 
 Details: [docs/skills.md](docs/skills.md).
@@ -164,7 +165,7 @@ The full design is in [docs/DESIGN.md](docs/DESIGN.md).
 | [Getting started](docs/getting-started.md) | Install, first run, the project facts block, a first feature end to end |
 | [Commands](docs/commands.md) | Every command: usage, options, what it does, what it will not do |
 | [Agents](docs/agents.md) | The nine agents and when each is used |
-| [Skills](docs/skills.md) | The ten skills and the mistakes they prevent |
+| [Skills](docs/skills.md) | The eleven skills and the mistakes they prevent |
 | [Design](docs/DESIGN.md) | Principles, size budgets and the rules for contributing a component |
 | [Contributing](CONTRIBUTING.md) | How to propose or change a command, agent or skill |
 | [Changelog](CHANGELOG.md) | What changed in each version |

@@ -36,7 +36,8 @@ change, and anything carrying real data.
    shadow utilities, emoji, the buzzword list, generic state strings, success messages. Every
    hit is a candidate, not a finding.
 2. **Read** each screen once for what a search cannot see: structure, ceremony, and the
-   states that are missing. A view that fetches data with no loading or error branch in the
+   states that are missing. Apply the `ui-baseline` skill in the same pass — its rules are
+   the floor a deliberate screen meets. A view that fetches data with no loading or error branch in the
    same file is a hint — confirm a parent does not handle it.
 3. **Triage.** Drop, and count what you drop: comments and test strings, documented
    exceptions, tints and motion that encode state, "Continue" on a real multi-step flow.

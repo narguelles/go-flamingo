@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.3.0
+
+- **New skill `ui-baseline`:** checkable interface rules adapted from Apple's Human Interface
+  Guidelines — hierarchy, colour and type, alerts and modality, feedback, writing, data entry
+  and accessibility basics. Project rules take precedence.
+- **`/go:audit --focus slop`** and the `ui-slop` skill now apply it.
+- **Skills (11).**
+
 ## 0.2.0
 
 - **`/go:audit`:** new `leaks` focus (in the default run) for data reaching the wrong reader, and

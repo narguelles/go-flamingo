@@ -1,6 +1,6 @@
 # Skills
 
-Go Flamingo ships ten skills. This page says what each one carries, when it loads, and the
+Go Flamingo ships eleven skills. This page says what each one carries, when it loads, and the
 mistake it is there to stop.
 
 ## What a skill is
@@ -9,12 +9,12 @@ A skill is a set of written instructions that Claude loads on demand. Each skill
 description of the situations it applies to. When your request or the current step matches that
 description, the skill's text is loaded. There is nothing for you to invoke.
 
-These ten exist because they hold rules a capable model does not apply by default. Claude
+These eleven exist because they hold rules a capable model does not apply by default. Claude
 already knows how to write code and run a test. It does not reliably know that an exit code of 0
 can hide a failed build, or that a second full review after fixing never ends. Each skill is a
 short list of such rules, stated once and referred to by name from the commands and agents.
 
-## The ten skills
+## The eleven skills
 
 | Skill | Carries | Loads when | Relied on by |
 | --- | --- | --- | --- |
@@ -27,6 +27,7 @@ short list of such rules, stated once and referred to by name from the commands 
 | `contracts` | Keeping two sides of an API in step | A change spans a provider and its consumer; wiring a client; tempted to mock an endpoint | `/go:feature`, `/go:plan`, `/go:troubleshoot`, `/go:document` |
 | `ui-consistency` | Auditing an existing design system; the census of one job done two ways | Before building or restyling a screen; asked to make UI consistent or uniform | `/go:reimagine`, `/go:audit --focus consistency`; `designer` |
 | `ui-slop` | What makes UI and copy generic: four tests and six families of tells | Reviewing UI for "slop" or AI-looking design; before shipping new UI | `/go:audit --focus slop`; via `ui-consistency` |
+| `ui-baseline` | Checkable interface rules drawn from Apple's Human Interface Guidelines | Auditing or reviewing UI quality; before shipping a new or restyled screen | `/go:audit --focus slop`; via `ui-slop` |
 | `browser` | Rules for driving a real browser safely | Browser tools are about to click, type or submit in a web app; choosing which environment to act on | `/go:chrome-agent`, `/go:ux-audit` |
 
 A sub-agent is a separate Claude session started for one job. See [agents.md](agents.md).
@@ -243,6 +244,29 @@ produced.
 **The mistake it stops.** A new dashboard ships with gradient cards, three identical feature
 tiles and a row of statistics nobody can act on. With real data, a long customer name overflows
 its card, and an empty account shows a blank page.
+
+## ui-baseline
+
+**The problem.** "Does this look generic" is a judgement. Some failures are not: text too small
+to read, a button too small to hit, a dialog that only says "Error". A review that argues taste
+misses them.
+
+**Key rules**
+
+- The rules are adapted from Apple's Human Interface Guidelines and kept to what holds on any
+  platform. Your project's documented decisions win wherever they disagree.
+- Search for the mechanical ones: light font weights, text under 11, icon-only controls with no
+  label, hit targets under 28, "we" and blame in messages, titles that convey nothing, and
+  OK / Yes / No on a decision.
+- Read for the rest: one or two prominent buttons per view; one colour, one meaning; state never
+  by colour alone; contrast of 4.5:1 for body text; dialogs used sparingly and never stacked; a
+  destructive action never the primary button; nothing important disappearing on a timer.
+- A small screen may show less, never do less.
+- Contrast, hit-target, label and colour-only failures rate at least Medium.
+
+**The mistake it stops.** A delete action opens a dialog titled "Warning" with the buttons "Yes"
+and "No". "Yes" is the highlighted default. The status of each row is shown only by a red or
+green dot.
 
 ## data-leaks
 
