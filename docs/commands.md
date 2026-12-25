@@ -234,7 +234,7 @@ Runs the project's real test, lint and typecheck commands for what changed.
 
 Audits a scope and reports ranked findings. With `--fix`, it fixes them in isolation.
 ```
-/go:audit <scope: paths, module or flow> [--focus quality|security|leaks|performance|architecture|logic | consistency|slop|design] [--depth quick|deep] [--fix]
+/go:audit [scope: paths, module or flow] [--focus quality|security|leaks|performance|architecture|logic | consistency|slop|design] [--depth quick|deep] [--fix]
 ```
 | Option | Meaning | Default |
 | --- | --- | --- |
@@ -243,11 +243,12 @@ Audits a scope and reports ranked findings. With `--fix`, it fixes them in isola
 | `--fix` | Fix the findings on a new branch in a separate worktree | Off |
 
 **What it does**
-1. Maps the scope to concrete paths and reads the project's conventions. Findings are judged against your project's rules.
-2. Checks each focus, then re-reads the code behind every Critical and Major finding.
-3. Reports findings ranked Critical, Major, Minor. Then stops, unless `--fix` was given.
-4. With `--fix`: creates a worktree, audits at `deep`, and shows you the findings. Your approval turns them into the agreed list.
-5. Fixes the list once, runs `/go:test`, then has read-only `reviewer` agents (one per changed root, given only the fix diff and the agreed list) check only those items; a short list of small fixes it re-checks itself. At most three rounds.
+1. Reads the audit coverage map (`docs/audit-coverage.md`, built on first use) — see the `coverage-map` skill. With no scope, it offers the riskiest areas that have never been audited from some angle; with a scope, it says what is already covered and aims at the gaps.
+2. Maps the scope to concrete paths and reads the project's conventions. Findings are judged against your project's rules.
+3. Checks each focus, then re-reads the code behind every Critical and Major finding.
+4. Reports findings ranked Critical, Major, Minor, and updates the coverage map. Then stops, unless `--fix` was given.
+5. With `--fix`: creates a worktree, audits at `deep`, and shows you the findings. Your approval turns them into the agreed list.
+6. Fixes the list once, runs `/go:test`, then has read-only `reviewer` agents (one per changed root, given only the fix diff and the agreed list) check only those items; a short list of small fixes it re-checks itself. At most three rounds.
 
 - **What you get:** one line per finding (`severity file:line — issue — fix`), the areas that were checked and sound, and what was not covered. A `consistency` audit adds a table of which components do each job, and a list of close splits for you to decide. With `--fix`: a report per round with the `/go:test` evidence line, a list of newly noticed issues left alone, and the worktree path(s) and branch to pass to `/go:ship`.
 - **It will not** edit, build or apply anything without `--fix`. It never commits or pushes. It does not report a finding without a concrete failure scenario, and `--fix` leaves your own checkout untouched.

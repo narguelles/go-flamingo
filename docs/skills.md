@@ -1,6 +1,6 @@
 # Skills
 
-Go Flamingo ships eleven skills. This page says what each one carries, when it loads, and the
+Go Flamingo ships twelve skills. This page says what each one carries, when it loads, and the
 mistake it is there to stop.
 
 ## What a skill is
@@ -9,12 +9,12 @@ A skill is a set of written instructions that Claude loads on demand. Each skill
 description of the situations it applies to. When your request or the current step matches that
 description, the skill's text is loaded. There is nothing for you to invoke.
 
-These eleven exist because they hold rules a capable model does not apply by default. Claude
+These twelve exist because they hold rules a capable model does not apply by default. Claude
 already knows how to write code and run a test. It does not reliably know that an exit code of 0
 can hide a failed build, or that a second full review after fixing never ends. Each skill is a
 short list of such rules, stated once and referred to by name from the commands and agents.
 
-## The eleven skills
+## The twelve skills
 
 | Skill | Carries | Loads when | Relied on by |
 | --- | --- | --- | --- |
@@ -29,6 +29,7 @@ short list of such rules, stated once and referred to by name from the commands 
 | `ui-slop` | What makes UI and copy generic: four tests and six families of tells | Reviewing UI for "slop" or AI-looking design; before shipping new UI | `/go:audit --focus slop`; via `ui-consistency` |
 | `ui-baseline` | Checkable interface rules drawn from Apple's Human Interface Guidelines | Auditing or reviewing UI quality; before shipping a new or restyled screen | `/go:audit --focus slop`; via `ui-slop` |
 | `browser` | Rules for driving a real browser safely | Browser tools are about to click, type or submit in a web app; choosing which environment to act on | `/go:chrome-agent`, `/go:ux-audit` |
+| `coverage-map` | A persistent record of what has been audited, from which angle, with what result | Starting an audit with no or a vague scope; splitting an audit across agents; after an audit; audits that keep finding new things | `/go:audit` |
 
 A sub-agent is a separate Claude session started for one job. See [agents.md](agents.md).
 
@@ -309,3 +310,26 @@ Key rules:
 - Before calling something a bug, rule out the environment: a stale server, a background job that does not run locally, an account without the data or role.
 
 **The mistake it stops.** Asked to "check the payout screen works", the session clicks Approve on a local app to see what happens, and the shared development environment emails a real contractor.
+
+## coverage-map
+
+**The problem it prevents.** One audit cannot read a large codebase closely, so audits get
+repeated. With no record of what was read, each round re-reads covered ground, misses what was
+never opened, finds a new pile of issues, and never converges.
+
+**Key rules**
+- Keep a map in the repo (default `docs/audit-coverage.md`): rows are slices one auditor can
+  read closely, each with a risk weight; columns are angles (security, leaks, logic,
+  performance, requests, responses, actions by status); cells name the passes that read it and
+  what they found, or `—` if never read.
+- Build the rows from counts in the code, not memory, and add rows for what cuts across
+  modules: email senders, jobs, webhooks, integrations, public routes.
+- With no scope, offer the highest-risk rows with the most `—` cells first.
+- Plan one wide pass that covers every missing angle, not several narrow rounds.
+- After fixing, re-check only the fix diff; never run a fresh full audit to "confirm".
+- Update the map after every pass, so the next audit starts where this one stopped.
+
+**The mistake it stops.** A team audits "the app" five times. Each round finds dozens of new
+issues — not because the code got worse, but because each round happened to read modules or
+angles the last one had not. A map would have shown the unread rows up front and covered them
+in one planned pass.

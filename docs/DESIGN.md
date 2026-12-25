@@ -98,6 +98,7 @@ Skills (`skills/<name>/SKILL.md`, loaded on demand by description):
 | `ui-slop` | What makes UI and copy generic: four tests, six families of tells |
 | `ui-baseline` | Checkable interface rules drawn from Apple's Human Interface Guidelines; project rules win |
 | `browser` | Driving a real browser: opt-in, environment, hand-offs, stop conditions, report |
+| `coverage-map` | The audit coverage map: rows by risk, columns by angle, gaps first, one wide pass |
 
 ## Writing style
 

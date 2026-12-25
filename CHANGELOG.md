@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.4.0
+
+- **New skill `coverage-map`:** a persistent record of what has been audited — rows by risk,
+  columns by angle, cells naming the pass and what it found — so the next audit starts where
+  the last one stopped instead of re-reading covered ground.
+- **`/go:audit`:** the scope is now optional. With none, it offers the riskiest areas never
+  audited from some angle; with one, it aims at the angles still missing. Every audit updates
+  the map.
+- **Skills (12).**
+
 ## 0.3.0
 
 - **New skill `ui-baseline`:** checkable interface rules adapted from Apple's Human Interface

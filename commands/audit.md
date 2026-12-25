@@ -1,6 +1,6 @@
 ---
 description: Audit a scope for quality, security, data-leak, performance, architecture or logic issues, or (opt-in) UI consistency and AI-looking design — read-only ranked findings by default; --fix isolates, fixes once and converges on an agreed list.
-argument-hint: "<scope: paths, module or flow> [--focus quality|security|leaks|performance|architecture|logic | consistency|slop|design] [--depth quick|deep] [--fix]"
+argument-hint: "[scope: paths, module or flow — omit to pick from the coverage map] [--focus quality|security|leaks|performance|architecture|logic | consistency|slop|design] [--depth quick|deep] [--fix]"
 ---
 
 # /go:audit — ranked findings; `--fix` to fix and converge
@@ -13,9 +13,10 @@ are opt-in and cover UI code only.
 
 ## Read-only audit
 
-1. **Scope.** Map the request to concrete paths using the Roots in the project facts and state
-   them in one line. Read the Conventions paths first — findings are judged against the project's
-   own rules, not generic taste.
+1. **Scope.** Read the coverage map per the `coverage-map` skill (build it if missing). No scope
+   given: offer its next rows; given: say which angles are covered and aim agents at the gaps.
+   State the concrete paths in one line. Read the Conventions paths first — findings are judged
+   against the project's own rules, not generic taste.
 2. **Check, per focus.**
    - `logic`, `security` — apply the `hunt-checklists` skill in full; never retype it from memory.
    - `leaks` — apply the `data-leaks` skill: who reads which rows and fields, who is sent what.
@@ -34,7 +35,7 @@ are opt-in and cover UI code only.
    what you cannot reproduce, and say which. A finding with no concrete scenario is not reported.
 5. **Report**, ranked Critical → Major → Minor, one line each — `<severity> <file:line> —
    <issue> — <fix>` — then **Checked and sound:** areas where nothing was found, and **Not
-   covered:** what the scope or depth left out. Offer `--fix`; fix nothing in this mode.
+   covered:** what was left out. Update the coverage map. Offer `--fix`; fix nothing here.
 
 ## With `--fix`
 

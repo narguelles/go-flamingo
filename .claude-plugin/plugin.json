@@ -1,7 +1,7 @@
 {
   "name": "go",
   "description": "Go Flamingo \u2014 a compact set of commands, agents and skills for everyday software work on any stack: plan, build, test, audit, debug, review and ship, with evidence, not claims.",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "license": "MIT",
   "author": {
     "name": "Go Flamingo"
